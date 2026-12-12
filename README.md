@@ -3,6 +3,8 @@
 A free tool for you and your friends that answers one question:
 **is my game faster with the free Cloudflare WARP app turned on, or off?**
 
+## [>> Click here to download it (ZIP) <<](https://github.com/jerryjxplays-create/free-lag-check/archive/refs/heads/main.zip)
+
 ## Why not a real ExitLag copy?
 
 ExitLag pays for hundreds of servers around the world and sends your game through
@@ -16,7 +18,7 @@ This tool tests both ways and tells you which one to use.
 
 1. Install **Cloudflare WARP** (free): go to https://one.one.one.one, download it for Windows,
    open it and make sure it's set to **WARP** (not just "1.1.1.1").
-2. On this GitHub page, click the green **Code** button, then **Download ZIP**.
+2. Download the ZIP with the **Click here to download it** link at the top of this page.
 3. Right-click the ZIP, choose **Extract All**, then **Extract**.
 4. In the extracted folder, double-click **Check Lag.bat**.
    If Windows says "Windows protected your PC", click **More info**, then **Run anyway**.
