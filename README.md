@@ -25,6 +25,7 @@ This tool tests both ways and tells you which one to use.
    (You can open `lag-check.ps1` in Notepad to see everything it does.)
 5. Wait about 30 seconds. When it asks, turn WARP on (or off) in the WARP app, then press Enter.
 6. Read the green line at the bottom. It tells you whether to play with WARP on or off.
+   If a yellow line tells you to switch WARP, do that before you play.
 
 Internet routes change, so it's worth running again now and then.
 
@@ -44,6 +45,8 @@ off, and compare the ping the game shows.
 ## Good to know
 
 - Free WARP has no data limit. You don't need to pay for WARP+.
+- WARP is a VPN. With it on, some games (Roblox, for example) can put you on far-away servers,
+  like Japan or Europe. If that happens, turn WARP off and rejoin the game.
 - A few games don't like VPNs. If a game complains or won't connect with WARP on, turn it off.
 - WARP can't fix Wi-Fi trouble inside your house. If jitter or loss is high even for your
   closest region, try a network cable or sit closer to the router.

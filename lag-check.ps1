@@ -103,6 +103,28 @@ function Show-Table($rows, $sortBy) {
         Format-Table -AutoSize | Out-Host
 }
 
+# Says whether to play with WARP on or off, and if WARP is in the wrong state right now
+# ($current is 'WARP' or 'Normal'), reminds the player to switch it.
+function Show-Advice($table, $current) {
+    $closest = $table | Where-Object Normal -ne $null | Sort-Object Normal | Select-Object -First 1
+    $best = if ($closest.Faster -like 'WARP*') { 'WARP' } else { 'Normal' }
+    Write-Host "Your closest game-server region is $($closest.Region)."
+    if ($best -eq 'WARP') {
+        Write-Host "=> Turn WARP ON when you play. ($($closest.Faster) there.)" -ForegroundColor Green
+    } elseif ($closest.Faster -like 'Normal*') {
+        Write-Host "=> Leave WARP OFF when you play. Your normal internet is faster there." -ForegroundColor Green
+    } else {
+        Write-Host "=> WARP makes no real difference there, so leave it OFF." -ForegroundColor Green
+    }
+    Write-Host "If your game puts you in a different region, check that region's row in the table."
+    if ($current -ne $best) {
+        $now = if ($current -eq 'WARP') { 'ON' } else { 'OFF' }
+        $needed = if ($best -eq 'WARP') { 'ON' } else { 'OFF' }
+        Write-Host "`nWARP is $now right now. Turn it $needed in the WARP app before you play." -ForegroundColor Yellow
+        if ($needed -eq 'OFF') { Write-Host 'WARP is a VPN, so leaving it on can also put you on far-away game servers.' -ForegroundColor Yellow }
+    }
+}
+
 if ($MyInvocation.InvocationName -eq '.') { return }   # loaded by test.ps1: functions only
 
 $first = Get-Route
@@ -131,14 +153,4 @@ if ($first -eq 'Normal') { $normal = $firstRun; $warp = $secondRun } else { $nor
 $table = @(Compare-Routes $normal $warp)
 Write-Host "`nNormal internet vs WARP (ping in ms, lower is better):"
 Show-Table $table 'Normal'
-
-$closest = $table | Where-Object Normal -ne $null | Sort-Object Normal | Select-Object -First 1
-Write-Host "Your closest game-server region is $($closest.Region)."
-if ($closest.Faster -like 'WARP*') {
-    Write-Host "=> Turn WARP ON when you play. ($($closest.Faster) there.)" -ForegroundColor Green
-} elseif ($closest.Faster -like 'Normal*') {
-    Write-Host "=> Leave WARP OFF when you play. Your normal internet is faster there." -ForegroundColor Green
-} else {
-    Write-Host "=> WARP makes no real difference there, so leave it OFF." -ForegroundColor Green
-}
-Write-Host "If your game puts you in a different region, check that region's row in the table."
+Show-Advice $table $second
